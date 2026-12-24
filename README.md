@@ -54,7 +54,7 @@ Simgeye sağ tıkla, **Windows ile başlat**'ı işaretle.
 
 - Vega açıkken Win+Shift+S'i Windows'un aracından devralır. Vega'yı kapatınca kısayol Windows'a döner.
 - Kısayolu yakalamak için klavyeyi dinler, ama yalnız bu birleşime ve seçim açıkken Esc ile Enter'a bakar. Bastığın tuşları kaydetmez, hiçbir yere göndermez.
-- Yönetici olarak çalışan bir pencere öndeyken kısayol çalışmayabilir. O zaman simgeye tıkla.
+- Yönetici olarak çalışan bir pencere öndeyken Vega kısayolu göremez, Windows'un kendi aracı açılır. O zaman saatin yanındaki simgeye tıkla.
 - Arayüz Windows'un diline göre Türkçe ya da İngilizcedir.
 
 ## Kodu kendin derlemek istersen
