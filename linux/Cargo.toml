@@ -1,0 +1,18 @@
+[package]
+name = "vega"
+version = "1.0.0"
+edition = "2021"
+description = "Vega: hızlı ekran görüntüsü (Linux)"
+
+[dependencies]
+x11rb = { version = "0.13", features = ["randr", "resource_manager"] }
+png = "0.17"
+zbus = "5"
+fontdue = "0.9"
+libc = "0.2"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
