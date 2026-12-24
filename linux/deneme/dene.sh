@@ -30,7 +30,7 @@ hot; xdotool key Escape; sleep .2; ok "Esc" "$(over)" kapali; hot; xdotool mouse
 # Büyük (sıkışmayan) resim parça parça verilir
 convert -size 1600x900 xc: +noise Random -depth 8 g.png; display -geometry +0+0 g.png & N=$!; sleep 2
 hot; drag 0 0 1599 899; sleep 1.2; ok "büyük resim" "$(clip) $([ $(stat -c %s p.png) -gt 1048576 ] && echo parcali)" "1600x900 parcali"; kill $N
-hot; drag 100 100 400 300; sleep .7; xdotool mousemove 1400 803; sleep .3; import -window root dugme.png; xdotool click 1; for i in 1 2 3 4 5 6 7 8; do sleep 1; W=$(xdotool search --onlyvisible --class zenity | tail -1); [ -n "$W" ] && break; done; import -window root kaydet.png
+hot; drag 100 100 400 300; sleep .7; xdotool mousemove 600 803; sleep .3; import -window root dugme.png; xdotool click 1; for i in 1 2 3 4 5 6 7 8; do sleep 1; W=$(xdotool search --onlyvisible --class zenity | tail -1); [ -n "$W" ] && break; done; import -window root kaydet.png
 ok "Kaydet penceresi" "$([ -n "$W" ] && echo acik)" acik; pkill zenity; sleep .3
 hot; drag 100 100 400 300; xdotool mousemove 20 20; sleep 8; ok "kendiliğinden kapanma" "$(card)" kapali
 ok "çalışıyor" "$(alive)" evet; echo "bellek: $(awk '/VmRSS/{print $2/1024" MB"}' /proc/$P/status)"
@@ -39,7 +39,7 @@ ok "çalışıyor" "$(alive)" evet; echo "bellek: $(awk '/VmRSS/{print $2/1024" 
 echo "--- Wayland yolu (sahte masaüstü portalı, 2 kat ölçekli resim)"
 convert -size 3200x1800 gradient:red-blue -depth 8 kaynak.png; mkdir r; cp kaynak.png "r/ekran görüntüsü.png"
 export XDG_SESSION_TYPE=wayland
-dbus-run-session -- bash -c "/usr/bin/python3 '$D/portal.py' '$O/r/ekran görüntüsü.png' '$O/kaydedilen.png' & sleep 1; '$V' --cek & sleep 1.5; xdotool mousemove 100 100 mousedown 1 mousemove 300 200 mouseup 1; sleep 1; timeout 5 xclip -selection clipboard -t image/png -o > w.png; xdotool mousemove 1400 803 click 1; sleep 1.5; '$V' --kapat; kill %1"
+dbus-run-session -- bash -c "/usr/bin/python3 '$D/portal.py' '$O/r/ekran görüntüsü.png' '$O/kaydedilen.png' & sleep 1; '$V' --cek & sleep 1.5; xdotool mousemove 100 100 mousedown 1 mousemove 300 200 mouseup 1; sleep 1; timeout 5 xclip -selection clipboard -t image/png -o > w.png; xdotool mousemove 600 803 click 1; sleep 1.5; '$V' --kapat; kill %1"
 ok "ölçekli seçim" "$(identify -format '%wx%h' w.png)" 402x202; ok "geçici dosya silindi" "$(ls r | wc -l)" 0; ok "portal ile kaydetme" "$(identify -format '%wx%h' kaydedilen.png 2>/dev/null)" 402x202
 
 echo "--- Kurulum"
