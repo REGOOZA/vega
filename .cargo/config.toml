@@ -1,0 +1,3 @@
+# Program Visual C++ paketine ihtiyaç duymasın: tek exe her bilgisayarda açılır.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

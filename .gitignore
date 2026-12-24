@@ -1,5 +1,4 @@
 target
 *.exe
 *.ini
-.cargo
 b.sh

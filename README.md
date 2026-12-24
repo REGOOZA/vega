@@ -4,6 +4,14 @@ Windows için hızlı ekran görüntüsü aracı. **Win+Shift+S**'e basarsın, e
 
 Windows'un kendi aracı yavaş açıldığı ve tam ekran oyunlarda siyah görüntü verebildiği için yapıldı. Rust ile yazıldı, tek dosyadır, kurulum istemez.
 
+## İndir
+
+**[vega.exe'yi indir](https://github.com/REGOOZA/vega/releases/latest/download/vega.exe)** ve çift tıkla. Bu kadar.
+
+Rust, SDK ya da başka bir program kurman gerekmez. 64 bit Windows 10 ve 11 içindir.
+
+İlk açılışta Windows "bilgisayarınızı korudu" diye uyarabilir, çünkü program ücretli bir imza taşımıyor. **Ek bilgi**, sonra **Yine de çalıştır** dersen açılır.
+
 ## Ne işe yarar?
 
 - **Ekranın istediğin yerini kopyalar.** Alan, pencere ya da tüm ekran seçebilirsin.
@@ -49,9 +57,9 @@ Simgeye sağ tıkla, **Windows ile başlat**'ı işaretle.
 - Yönetici olarak çalışan bir pencere öndeyken kısayol çalışmayabilir. O zaman simgeye tıkla.
 - Arayüz Windows'un diline göre Türkçe ya da İngilizcedir.
 
-## Derleme
+## Kodu kendin derlemek istersen
 
-Windows, Rust (MSVC) ve Windows SDK gerekir:
+Programı kullanmak için bu bölüm gerekmez. Yalnız kodu değiştirecekler için: Windows, Rust (MSVC) ve Windows SDK kurulu olmalı.
 
 ```
 cargo build --release
