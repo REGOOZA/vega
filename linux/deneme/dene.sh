@@ -1,6 +1,7 @@
 #!/bin/bash
 # Vega'yı sanal bir ekranda gerçek fare ve tuş hareketleriyle dener. Kullanım: dene.sh <vega> <çıktı klasörü>
-D=$(dirname "$(realpath "$0")"); V=$(realpath "$1"); O=$(realpath "$2"); cd "$O"; bad=0
+D=$(dirname "$(realpath "$0")"); [ -n "$DBUS_SESSION_BUS_ADDRESS" ] || exec dbus-run-session -- bash "$0" "$@"
+V=$(realpath "$1"); O=$(realpath "$2"); cd "$O"; bad=0
 export XDG_RUNTIME_DIR=$(mktemp -d) HOME=$(mktemp -d) LANG=tr_TR.UTF-8; unset WAYLAND_DISPLAY XDG_SESSION_TYPE XDG_CONFIG_HOME XDG_DATA_HOME
 ok() { if [ "$2" = "$3" ]; then echo "tamam  $1: $2"; else echo "HATA   $1: '$2', beklenen '$3'"; bad=1; fi; }
 alive() { kill -0 $P 2>/dev/null && echo evet || echo hayir; }
@@ -10,7 +11,7 @@ clip() { rm -f p.png; timeout 5 xclip -selection clipboard -t image/png -o > p.p
 drag() { xdotool mousemove $1 $2 mousedown 1; sleep .05; xdotool mousemove $((($1+$3)/2)) $((($2+$4)/2)); sleep .05; xdotool mousemove $3 $4; sleep .05; xdotool mouseup 1; }
 hot() { xdotool key super+shift+s; sleep .5; }
 
-Xvfb :77 -screen 0 1600x900x24 >/dev/null 2>&1 & X=$!; export DISPLAY=:77; sleep 1
+Xvfb :77 -screen 0 1600x900x24 -noreset >/dev/null 2>&1 & X=$!; export DISPLAY=:77; sleep 1
 xrandr --setmonitor sol 800/200x900/220+0+0 screen; xrandr --setmonitor sag 800/200x900/220+800+0 none
 xrandr --listmonitors; picom --backend xrender >/dev/null 2>&1 & convert -size 1600x900 xc:"#3366cc" mavi.png; display -geometry +0+0 mavi.png & sleep 1.5
 xterm -geometry 60x15+150+200 -bg '#aa2200' -e sleep 600 & sleep 1

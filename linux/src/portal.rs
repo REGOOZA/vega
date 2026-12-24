@@ -1,5 +1,5 @@
 //! Masaüstünün kendi pencereleri (xdg-desktop-portal): Wayland'da ekran görüntüsü, her yerde "Farklı kaydet".
-use std::{collections::HashMap, path::PathBuf, process::Command};
+use std::{collections::HashMap, path::PathBuf, process::{Command, Stdio}};
 use zbus::{blocking::{Connection, Proxy}, zvariant::{OwnedValue, Value}};
 type Res<T> = Result<T, Box<dyn std::error::Error>>;
 const BUS: &str = "org.freedesktop.portal.Desktop";
@@ -44,8 +44,10 @@ pub fn save_place(title: &str, name: &str) -> Res<Option<PathBuf>> {
         Err(e) => eprintln!("vega: portal: {e}"),
     }
     let full = format!("{}/{name}", std::env::var("HOME").unwrap_or_default());
-    let o = Command::new("zenity").args(["--file-selection", "--save", "--confirm-overwrite", "--title", title, "--filename", &full]).output()
-        .or_else(|_| Command::new("kdialog").args(["--title", title, "--getsavefilename", &full]).output())?;
+    let o = Command::new("zenity").args(["--file-selection", "--save", "--confirm-overwrite", "--title", title, "--filename", &full]).stderr(Stdio::inherit()).output()
+        .or_else(|_| Command::new("kdialog").args(["--title", title, "--getsavefilename", &full]).stderr(Stdio::inherit()).output())?;
+    // 1: kullanıcı vazgeçti. Başka bir kod, pencere hiç açılamadı demektir.
+    if !matches!(o.status.code(), Some(0 | 1)) { return Err(format!("{}", o.status).into()); }
     let s = String::from_utf8_lossy(&o.stdout).trim_end_matches('\n').to_string();
     Ok((o.status.success() && !s.is_empty()).then(|| s.into()))
 }

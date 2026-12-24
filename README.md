@@ -1,16 +1,38 @@
 # Vega
 
-Windows için hızlı ekran görüntüsü aracı. **Win+Shift+S**'e basarsın, ekrandan istediğin yeri seçersin, görüntü kopyalanır. Ctrl+V ile istediğin yere yapıştırırsın.
+Windows ve Linux için hızlı ekran görüntüsü aracı. **Win+Shift+S**'e basarsın, ekrandan istediğin yeri seçersin, görüntü kopyalanır. Ctrl+V ile istediğin yere yapıştırırsın.
 
-Windows'un kendi aracı yavaş açıldığı ve tam ekran oyunlarda siyah görüntü verebildiği için yapıldı. Rust ile yazıldı, tek dosyadır, kurulum istemez.
+Windows'un kendi aracının yavaş açılması ve tam ekran oyunlarda siyah görüntü verebilmesi yüzünden yapıldı. Rust ile yazıldı, tek dosyadır, kurulum istemez.
 
 ## İndir
+
+### Windows
 
 **[vega.exe'yi indir](https://github.com/REGOOZA/vega/releases/latest/download/vega.exe)** ve çift tıkla. Bu kadar.
 
 Rust, SDK ya da başka bir program kurman gerekmez. 64 bit Windows 10 ve 11 içindir.
 
 İlk açılışta Windows "bilgisayarınızı korudu" diye uyarabilir, çünkü program ücretli bir imza taşımıyor. **Ek bilgi**, sonra **Yine de çalıştır** dersen açılır.
+
+### Linux
+
+**[vega-linux'u indir](https://github.com/REGOOZA/vega/releases/latest/download/vega-linux)**, indirdiğin klasörde şunu çalıştır:
+
+```
+chmod +x vega-linux && ./vega-linux --kur
+```
+
+Vega uygulama menüne ve başlangıca eklenir. Yönetici parolası istemez. 64 bit (x86_64) dağıtımlar içindir. Kaldırmak için: `~/.local/bin/vega --kaldir`
+
+Kısayol **Super+Shift+S**'dir (Super, Windows tuşu):
+
+| Masaüstün | Kısayol |
+|---|---|
+| X11 | Kendiliğinden çalışır |
+| Wayland, GNOME (Ubuntu gibi) | `--kur` senin yerine ekler |
+| Wayland, KDE ve ötekiler | Klavye ayarlarında `~/.local/bin/vega --cek` komutuna sen verirsin |
+
+Windows sürümünden farkları: saatin yanında simgesi yoktur, yalnız PNG kaydeder, oyunlar için ayrı bir çekim yolu yoktur. Wayland'da tek tıklama pencereyi değil ekranın tümünü alır, ilk çekimde masaüstün izin sorabilir.
 
 ## Ne işe yarar?
 
@@ -22,7 +44,7 @@ Rust, SDK ya da başka bir program kurman gerekmez. 64 bit Windows 10 ve 11 içi
 
 ## Nasıl kullanılır?
 
-1. `vega.exe`'yi aç. Saatin yanındaki simgelerin arasında bekler.
+1. Windows'ta `vega.exe`'yi aç. Saatin yanındaki simgelerin arasında bekler.
 2. **Win+Shift+S**'e bas. Ekran kararır, seçim başlar.
 3. İstediğin yeri seç:
 
@@ -48,7 +70,7 @@ Oyun ekranı tümüyle ele geçirmişse Win+Shift+S seçim açmaz, oyunun tüm e
 
 ### Windows ile başlatma
 
-Simgeye sağ tıkla, **Windows ile başlat**'ı işaretle.
+Simgeye sağ tıkla, **Windows ile başlat**'ı işaretle. Linux'ta `--kur` bunu kendisi yapar.
 
 ## Bilmekte yarar var
 
@@ -65,4 +87,4 @@ Programı kullanmak için bu bölüm gerekmez. Yalnız kodu değiştirecekler i�
 cargo build --release
 ```
 
-Program `target\release\vega.exe` olarak çıkar.
+Program `target\release\vega.exe` olarak çıkar. Linux sürümünün kodu `linux` klasöründedir, aynı komutla orada derlenir.
