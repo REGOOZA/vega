@@ -1,7 +1,7 @@
 #!/bin/bash
 # Vega'yı sanal bir ekranda gerçek fare ve tuş hareketleriyle dener. Kullanım: dene.sh <vega> <çıktı klasörü>
 D=$(dirname "$(realpath "$0")"); V=$(realpath "$1"); O=$(realpath "$2"); cd "$O"; bad=0
-export XDG_RUNTIME_DIR=$(mktemp -d) HOME=$(mktemp -d) LANG=tr_TR.UTF-8; unset WAYLAND_DISPLAY XDG_SESSION_TYPE
+export XDG_RUNTIME_DIR=$(mktemp -d) HOME=$(mktemp -d) LANG=tr_TR.UTF-8; unset WAYLAND_DISPLAY XDG_SESSION_TYPE XDG_CONFIG_HOME XDG_DATA_HOME
 ok() { if [ "$2" = "$3" ]; then echo "tamam  $1: $2"; else echo "HATA   $1: '$2', beklenen '$3'"; bad=1; fi; }
 alive() { kill -0 $P 2>/dev/null && echo evet || echo hayir; }
 card() { [ -n "$(xdotool search --onlyvisible --name '^Vega kart$' 2>/dev/null)" ] && echo acik || echo kapali; }
@@ -12,9 +12,9 @@ hot() { xdotool key super+shift+s; sleep .5; }
 
 Xvfb :77 -screen 0 1600x900x24 >/dev/null 2>&1 & X=$!; export DISPLAY=:77; sleep 1
 xrandr --setmonitor sol 800/200x900/220+0+0 screen; xrandr --setmonitor sag 800/200x900/220+800+0 none
-xsetroot -solid '#3366cc'; picom --backend xrender >/dev/null 2>&1 & sleep 1
+xrandr --listmonitors; picom --backend xrender >/dev/null 2>&1 & convert -size 1600x900 xc:"#3366cc" mavi.png; display -geometry +0+0 mavi.png & sleep 1.5
 xterm -geometry 60x15+150+200 -bg '#aa2200' -e sleep 600 & sleep 1
-"$V" & P=$!; sleep 1
+"$V" & P=$!; sleep 1; echo "bellek (beklerken): $(awk '/VmRSS/{print $2/1024" MB"}' /proc/$P/status)"
 hot; ok "kısayol seçimi açtı" "$(over)" acik; import -window root secim.png
 drag 700 300 1000 500; sleep .15; import -window root ucus.png; sleep .6
 ok "iki ekrana uzanan seçim" "$(clip)" 301x201; ok "renk" "$(convert p.png -format '%[pixel:p{290,190}]' info:)" 'srgb(51,102,204)'
@@ -27,10 +27,10 @@ hot; xdotool mousemove 300 300 click 1; sleep .6; S=$(clip); echo "pencere: $S";
 hot; xdotool key Escape; sleep .2; ok "Esc" "$(over)" kapali; hot; xdotool mousemove 50 50 click 3; sleep .2; ok "sağ tık" "$(over)" kapali
 "$V"; sleep .5; ok "ikinci kez açınca seçim" "$(over)" acik; xdotool key Escape
 # Büyük (sıkışmayan) resim parça parça verilir
-convert -size 1600x900 xc: +noise Random -depth 8 g.png; display -window root g.png 2>/dev/null; sleep .5
-hot; drag 0 0 1599 899; sleep 1.2; ok "büyük resim" "$(clip) $([ $(stat -c %s p.png) -gt 1048576 ] && echo parcali)" "1600x900 parcali"
-hot; drag 100 100 400 300; sleep .7; xdotool mousemove 1400 803; sleep .3; import -window root dugme.png; xdotool click 1; sleep 2
-W=$(xdotool search --onlyvisible --name 'görüntüsünü kaydet' | head -1); ok "Kaydet penceresi" "$([ -n "$W" ] && echo acik)" acik; pkill zenity; sleep .3
+convert -size 1600x900 xc: +noise Random -depth 8 g.png; display -geometry +0+0 g.png & N=$!; sleep 2
+hot; drag 0 0 1599 899; sleep 1.2; ok "büyük resim" "$(clip) $([ $(stat -c %s p.png) -gt 1048576 ] && echo parcali)" "1600x900 parcali"; kill $N
+hot; drag 100 100 400 300; sleep .7; xdotool mousemove 1400 803; sleep .3; import -window root dugme.png; xdotool click 1; for i in 1 2 3 4 5 6 7 8; do sleep 1; W=$(xdotool search --onlyvisible --class zenity | tail -1); [ -n "$W" ] && break; done; import -window root kaydet.png
+ok "Kaydet penceresi" "$([ -n "$W" ] && echo acik)" acik; pkill zenity; sleep .3
 hot; drag 100 100 400 300; xdotool mousemove 20 20; sleep 8; ok "kendiliğinden kapanma" "$(card)" kapali
 ok "çalışıyor" "$(alive)" evet; echo "bellek: $(awk '/VmRSS/{print $2/1024" MB"}' /proc/$P/status)"
 "$V" --kapat; sleep .5; ok "--kapat" "$(alive)" hayir

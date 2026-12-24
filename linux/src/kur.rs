@@ -24,7 +24,7 @@ fn gnome(exe: Option<&Path>) -> bool {
     let Some(old) = gs(&["get", KEYS, "custom-keybindings"]) else { return false };
     let s = format!("{KEYS}.custom-keybinding:{SLOT}");
     if let Some(e) = exe {
-        for (k, v) in [("name", "Vega".to_string()), ("command", format!("\"{}\" --cek", e.display())), ("binding", "<Super><Shift>s".into())] { if gs(&["set", &s, k, &v]).is_none() { return false; } }
+        for (k, v) in [("name", "Vega".to_string()), ("command", format!("'\"{}\" --cek'", e.display().to_string().replace('\\', "\\\\").replace('\'', "\\'"))), ("binding", "<Super><Shift>s".into())] { if gs(&["set", &s, k, &v]).is_none() { return false; } }
     } else { let _ = gs(&["reset-recursively", &s]); }
     let new = slots(&old, exe.is_some());
     new == old || gs(&["set", KEYS, "custom-keybindings", &new]).is_some()

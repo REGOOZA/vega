@@ -66,6 +66,7 @@ impl App {
         c.create_colormap(ColormapAlloc::NONE, map, root, v32)?;
         c.create_window(32, card_win, root, 0, 0, 10, 10, 0, WindowClass::INPUT_OUTPUT, v32, &CreateWindowAux::new().override_redirect(1).border_pixel(0).background_pixel(0).colormap(map).event_mask(EventMask::EXPOSURE | EventMask::BUTTON_PRESS | EventMask::BUTTON_RELEASE | EventMask::POINTER_MOTION | EventMask::LEAVE_WINDOW))?;
         c.change_property8(PropMode::REPLACE, card_win, at._NET_WM_NAME, at.UTF8_STRING, "Vega kart".as_bytes())?;
+        c.change_property8(PropMode::REPLACE, card_win, AtomEnum::WM_NAME, AtomEnum::STRING, b"Vega kart")?;
         c.create_gc(gc, root, &CreateGCAux::new().graphics_exposures(0).subwindow_mode(SubwindowMode::INCLUDE_INFERIORS))?;
         c.create_gc(gc32, card_win, &CreateGCAux::new().graphics_exposures(0))?;
         c.open_font(font, b"cursor")?; c.create_glyph_cursor(cross, font, font, 34, 35, 0, 0, 0, 65535, 65535, 65535)?;
@@ -133,6 +134,7 @@ impl App {
         let ev = EventMask::EXPOSURE | EventMask::BUTTON_PRESS | EventMask::BUTTON_RELEASE | EventMask::POINTER_MOTION | EventMask::KEY_PRESS;
         self.c.create_window(0, win, self.root, 0, 0, g.width, g.height, 0, WindowClass::INPUT_OUTPUT, 0, &CreateWindowAux::new().override_redirect(1).event_mask(ev).cursor(self.cross))?;
         self.c.change_property8(PropMode::REPLACE, win, self.at._NET_WM_NAME, self.at.UTF8_STRING, b"Vega")?;
+        self.c.change_property8(PropMode::REPLACE, win, AtomEnum::WM_NAME, AtomEnum::STRING, b"Vega")?;
         self.sel = Some(Sel { win, shot, bright, dark, back, wins, from: None, at: (p.root_x as i32, p.root_y as i32), cur: Rect::default() });
         self.c.map_window(win)?; self.c.configure_window(win, &ConfigureWindowAux::new().stack_mode(StackMode::ABOVE))?;
         self.paint(self.size)?; self.update()?; self.c.sync()?;
