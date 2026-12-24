@@ -5,26 +5,37 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  CARGO_BUILD_TARGET: x86_64-unknown-linux-musl
+defaults:
+  run:
+    working-directory: linux
 jobs:
-  derle:
+  testler:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Araçlar
+      - run: rustup toolchain install stable --profile minimal --target $CARGO_BUILD_TARGET
+      - uses: actions/cache@v4
+        with: { path: "~/.cargo/registry\nlinux/target", key: "test-${{ hashFiles('linux/Cargo.toml') }}" }
+      - run: cargo test
+  program:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --target $CARGO_BUILD_TARGET
+      - uses: actions/cache@v4
+        with: { path: "~/.cargo/registry\nlinux/target", key: "program-${{ hashFiles('linux/Cargo.toml') }}" }
+      - name: Derleme ve deneme araçları
         run: |
-          rustup toolchain install stable --profile minimal --target x86_64-unknown-linux-musl
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends xvfb xdotool xclip xterm picom imagemagick zenity x11-xserver-utils dbus python3-dbus python3-gi libglib2.0-bin gnome-settings-daemon-common desktop-file-utils fonts-dejavu-core >/dev/null
-      - name: Testler ve derleme
-        working-directory: linux
-        run: |
-          cargo test --target x86_64-unknown-linux-musl
-          cargo build --release --target x86_64-unknown-linux-musl
-          mkdir -p cikti && cp target/x86_64-unknown-linux-musl/release/vega Cargo.lock cikti/
+          (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends xvfb xdotool xclip xterm picom imagemagick zenity x11-xserver-utils dbus python3-dbus python3-gi libglib2.0-bin gnome-settings-daemon-common desktop-file-utils fonts-dejavu-core) >/tmp/apt.txt 2>&1 & a=$!
+          cargo build --release
+          wait $a || { tail -20 /tmp/apt.txt; exit 1; }
+          mkdir -p cikti && cp target/$CARGO_BUILD_TARGET/release/vega Cargo.lock cikti/
           file cikti/vega; ls -l cikti/vega
       - name: Sanal ekranda deneme
-        working-directory: linux
         run: bash deneme/dene.sh cikti/vega cikti
       - uses: actions/upload-artifact@v4
         if: always()

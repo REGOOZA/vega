@@ -12,7 +12,7 @@ fn ask(face: &str, method: &str, title: Option<&str>, mut o: HashMap<&str, Value
     let me = c.unique_name().ok_or("ad yok")?.trim_start_matches(':').replace('.', "_");
     let req = Proxy::new(&c, BUS, format!("{PATH}/request/{me}/{token}"), "org.freedesktop.portal.Request")?;
     let mut it = req.receive_signal("Response")?;
-    o.insert("handle_token", Value::from(token.as_str()));
+    o.insert("handle_token", Value::from(token.clone()));
     let p = Proxy::new(&c, BUS, PATH, face)?;
     match title { Some(t) => p.call_method(method, &("", t, o))?, None => p.call_method(method, &("", o))? };
     let m = it.next().ok_or("yanıt yok")?;

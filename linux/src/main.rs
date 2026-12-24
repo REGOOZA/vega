@@ -1,6 +1,6 @@
 //! Vega (Linux): Super+Shift+S ile ekran görüntüsü. X11'de doğrudan, Wayland'da masaüstü portalı ve XWayland ile çalışır.
 mod gorsel; mod kur; mod portal;
-use gorsel::*;
+use gorsel::{between, ease, mul, swiped, Buf, Font, Rect};
 use std::{io::{Read, Write}, os::{fd::AsRawFd, unix::net::{UnixListener, UnixStream}}, path::PathBuf, rc::Rc, sync::Arc, time::{Duration, Instant}};
 use x11rb::{connection::{Connection, RequestConnection}, protocol::{randr::ConnectionExt as _, xproto::*, Event}, rust_connection::RustConnection, wrapper::ConnectionExt as _, CURRENT_TIME, NONE};
 type Res<T> = Result<T, Box<dyn std::error::Error>>;
