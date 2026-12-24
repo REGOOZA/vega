@@ -1,0 +1,60 @@
+# Vega
+
+Windows için hızlı ekran görüntüsü aracı. **Win+Shift+S**'e basarsın, ekrandan istediğin yeri seçersin, görüntü kopyalanır. Ctrl+V ile istediğin yere yapıştırırsın.
+
+Windows'un kendi aracı yavaş açıldığı ve tam ekran oyunlarda siyah görüntü verebildiği için yapıldı. Rust ile yazıldı, tek dosyadır, kurulum istemez.
+
+## Ne işe yarar?
+
+- **Ekranın istediğin yerini kopyalar.** Alan, pencere ya da tüm ekran seçebilirsin.
+- **İki ekranda birden çalışır.** Seçimi birinci ekrandan ikinciye kadar uzatabilirsin.
+- **Tam ekran oyunların görüntüsünü almak için ayrı bir yol kullanır.** Görüntüyü ekran kartından alır, oyunun içine karışmaz.
+- **Diski doldurmaz.** Sen kaydetmedikçe hiçbir dosya oluşturmaz, görüntü yalnız panoya kopyalanır.
+- **İnternete hiçbir şey göndermez.**
+
+## Nasıl kullanılır?
+
+1. `vega.exe`'yi aç. Saatin yanındaki simgelerin arasında bekler.
+2. **Win+Shift+S**'e bas. Ekran kararır, seçim başlar.
+3. İstediğin yeri seç:
+
+| Ne yaparsan | Ne olur |
+|---|---|
+| Fareyle sürükle | O alanı alır |
+| Bir pencereye tıkla | O pencereyi alır |
+| Enter | İmlecin olduğu ekranın tümünü alır |
+| Esc ya da sağ tık | Vazgeçer |
+
+4. **Ctrl+V** ile yapıştır.
+
+### Köşedeki küçük kart
+
+Seçimden sonra görüntü küçük, saydam bir kart olarak köşeye uçar.
+
+- **Kaydet…** düğmesi nereye kaydedeceğini sorar (PNG ya da JPEG).
+- Kartı **sağa sürüklersen** kapanır. Dokunmazsan birkaç saniye sonra kendisi kapanır.
+
+### Tam ekran oyunda
+
+Oyun ekranı tümüyle ele geçirmişse Win+Shift+S seçim açmaz, oyunun tüm ekranını hemen kopyalar. Alan seçmek istersen saatin yanındaki simgeye tıkla; bu, oyunu simge durumuna indirir. Kenarlıksız pencere modunda normal seçim çalışır.
+
+### Windows ile başlatma
+
+Simgeye sağ tıkla, **Windows ile başlat**'ı işaretle.
+
+## Bilmekte yarar var
+
+- Vega açıkken Win+Shift+S'i Windows'un aracından devralır. Vega'yı kapatınca kısayol Windows'a döner.
+- Kısayolu yakalamak için klavyeyi dinler, ama yalnız bu birleşime ve seçim açıkken Esc ile Enter'a bakar. Bastığın tuşları kaydetmez, hiçbir yere göndermez.
+- Yönetici olarak çalışan bir pencere öndeyken kısayol çalışmayabilir. O zaman simgeye tıkla.
+- Arayüz Windows'un diline göre Türkçe ya da İngilizcedir.
+
+## Derleme
+
+Windows, Rust (MSVC) ve Windows SDK gerekir:
+
+```
+cargo build --release
+```
+
+Program `target\release\vega.exe` olarak çıkar.
