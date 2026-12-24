@@ -4,6 +4,8 @@ D=$(dirname "$(realpath "$0")"); [ -n "$DBUS_SESSION_BUS_ADDRESS" ] || exec dbus
 V=$(realpath "$1"); O=$(realpath "$2"); cd "$O"; bad=0
 export XDG_RUNTIME_DIR=$(mktemp -d) HOME=$(mktemp -d) LANG=tr_TR.UTF-8; unset WAYLAND_DISPLAY XDG_SESSION_TYPE XDG_CONFIG_HOME XDG_DATA_HOME
 ok() { if [ "$2" = "$3" ]; then echo "tamam  $1: $2"; else echo "HATA   $1: '$2', beklenen '$3'"; bad=1; fi; }
+# ImageMagick Türkçe dilde "I" harfini karıştırıyor.
+for t in convert identify import display; do eval "$t() { LC_ALL=C command $t \"\$@\"; }"; done
 alive() { kill -0 $P 2>/dev/null && echo evet || echo hayir; }
 card() { [ -n "$(xdotool search --onlyvisible --name '^Vega kart$' 2>/dev/null)" ] && echo acik || echo kapali; }
 over() { [ -n "$(xdotool search --onlyvisible --name '^Vega$' 2>/dev/null)" ] && echo acik || echo kapali; }
