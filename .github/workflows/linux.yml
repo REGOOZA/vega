@@ -30,9 +30,10 @@ jobs:
         with: { path: "~/.cargo/registry\nlinux/target", key: "program-${{ hashFiles('linux/Cargo.toml') }}" }
       - name: Derleme ve deneme araçları
         run: |
-          (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends xvfb xdotool xclip xterm picom imagemagick zenity x11-xserver-utils dbus python3-dbus python3-gi libglib2.0-bin gnome-settings-daemon-common desktop-file-utils fonts-dejavu-core) >/tmp/apt.txt 2>&1 & a=$!
+          (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends xvfb xdotool xclip xterm picom imagemagick zenity x11-xserver-utils dbus python3-dbus python3-gi libglib2.0-bin gnome-settings-daemon-common desktop-file-utils fonts-dejavu-core locales) >/tmp/apt.txt 2>&1 & a=$!
           cargo build --release
           wait $a || { tail -20 /tmp/apt.txt; exit 1; }
+          sudo locale-gen tr_TR.UTF-8 >/dev/null
           mkdir -p cikti && cp target/$CARGO_BUILD_TARGET/release/vega Cargo.lock cikti/
           file cikti/vega; ls -l cikti/vega
       - name: Sanal ekranda deneme

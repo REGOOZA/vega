@@ -44,9 +44,7 @@ pub fn save_place(title: &str, name: &str) -> Res<Option<PathBuf>> {
         Err(e) => eprintln!("vega: portal: {e}"),
     }
     let full = format!("{}/{name}", std::env::var("HOME").unwrap_or_default());
-    // Eski zenity üstüne yazmadan önce sorsun diye ek seçenek ister; yenisi kendisi sorar ve o seçeneği tanımaz.
-    let zen = |x: &[&str]| Command::new("zenity").args(["--file-selection", "--save", "--title", title, "--filename", &full]).args(x).stderr(Stdio::inherit()).output();
-    let o = zen(&["--confirm-overwrite"]).and_then(|o| if matches!(o.status.code(), Some(0 | 1)) { Ok(o) } else { zen(&[]) })
+    let o = Command::new("zenity").args(["--file-selection", "--save", "--confirm-overwrite", "--title", title, "--filename", &full]).stderr(Stdio::inherit()).output()
         .or_else(|_| Command::new("kdialog").args(["--title", title, "--getsavefilename", &full]).stderr(Stdio::inherit()).output())?;
     // 1: kullanıcı vazgeçti. Başka bir kod, pencere hiç açılamadı demektir.
     if !matches!(o.status.code(), Some(0 | 1)) { return Err(format!("{}", o.status).into()); }
